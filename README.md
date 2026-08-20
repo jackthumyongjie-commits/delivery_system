@@ -1,24 +1,45 @@
 # Parcel Delivery System
 
-PHP 配送后台：管理员可管理包裹与骑手，骑手可接单、更新状态并上传签收证明。
+![License: MIT](assets/img/license-mit.svg)
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)
 
-## 上线前必做
+A PHP delivery management platform for admins and riders. Admins manage parcels and riders; riders claim jobs, update status, upload proof of delivery, and share live location on a map.
 
-1. 在服务器上**立刻轮换**已经出现在本地文件里的密钥：数据库密码、后台管理员密码。本仓库曾经写死过生产库账号，即使还没 push，也当作已经泄露处理。
-2. 复制 `config/config.example.php` 为 `config/config.php`，填入**当前环境**的库名、用户名、密码。
-3. 把 `DEFAULT_ADMIN_PASSWORD` 改成强密码。空库首次访问时会创建管理员；**登录后请立刻再改一次密码**。
-4. 确认 `config/config.php` 不会被提交（已在 `.gitignore` 中忽略）。
+## Features
 
-## 本地安装
+- **Admin dashboard** — fleet stats, live rider map, parcel CRUD, rider directory, reports, activity logs
+- **Rider portal** — available parcels, delivery workflow, GPS tracking, delivery history
+- **i18n** — English, Simplified Chinese, Traditional Chinese (see `I18N_README.md`)
+- **Security** — credentials live in gitignored `config/config.php`; schema-only SQL
 
-1. PHP 8+、MySQL/MariaDB、Apache（例如 XAMPP）。
-2. 复制配置：
+## Screenshots
+
+| Dashboard | Parcels | Riders |
+|:---:|:---:|:---:|
+| Dispatch overview & live map | Create and assign parcels | Rider directory |
+
+| Reports | Activity logs |
+|:---:|:---:|
+| Delivery summary | Audit trail with search |
+
+## Before going live
+
+1. **Rotate secrets immediately** if they ever appeared in local files: database password, admin password, and any cron/recovery keys — treat them as compromised even before pushing to GitHub.
+2. Copy `config/config.example.php` to `config/config.php` and fill in **your environment** credentials.
+3. Set `DEFAULT_ADMIN_PASSWORD` to a strong password. On first run against an empty database, an admin account is created — **change the password again after first login**.
+4. Confirm `config/config.php` is not committed (listed in `.gitignore`).
+
+## Local setup
+
+1. Requirements: PHP 8+, MySQL/MariaDB, Apache (e.g. XAMPP).
+2. Copy config:
 
 ```text
 copy config\config.example.php config\config.php
 ```
 
-3. 编辑 `config/config.php`：
+3. Edit `config/config.php`:
 
 ```php
 const DB_HOST = '127.0.0.1';
@@ -30,43 +51,47 @@ const DEFAULT_ADMIN_USERNAME = 'admin';
 const DEFAULT_ADMIN_PASSWORD = 'your_admin_password';
 ```
 
-4. 导入表结构（可选；应用在空库上也会自动建表）：
+4. Import schema (optional — the app can create tables on first visit):
 
 ```text
 sql/database.sql
 ```
 
-该文件**只有表结构**，不含真实用户、日志或包裹数据。
+This file contains **schema only** — no real users, logs, or parcel data.
 
-5. 浏览器打开项目目录，使用你在 `config.php` 里设置的管理员账号登录。
+5. Open the project in your browser and sign in with the admin credentials from `config.php`.
 
-## 部署到 cPanel
+## Deploy to cPanel
 
-详见 `CPANEL.example.md`（占位符版本，可提交）。含真实路径与密钥的 `CPANEL.md` / `上传说明.txt` 请放本地，已被 `.gitignore` 忽略。
+See `CPANEL.example.md` (placeholder version, safe to commit). Keep real paths and keys in local `CPANEL.md` / `上传说明.txt` — both are gitignored.
 
-1. 上传源代码（不要上传 `config/config.php`、`uploads/` 里的签收图、`.sql` 数据 dump、zip 包）。
-2. 在服务器上单独创建 `config/config.php`，填生产库凭据。
-3. 在 cPanel 里使用**新的**数据库密码和管理员密码，不要沿用曾经写进源码的旧值。
-4. 若以后增加定时任务，Cron URL 写成：
+1. Upload source code only (not `config/config.php`, proof images in `uploads/`, data dumps, or zip archives).
+2. Create `config/config.php` on the server with production database credentials.
+3. Use **new** database and admin passwords on cPanel — do not reuse values that were ever written into source files.
+4. If you add scheduled tasks, use a placeholder cron URL:
 
 ```text
 https://your-domain.com/Delivery-System/cron.php?key=YOUR_CRON_SECRET
 ```
 
-不要把真实 `CRON_SECRET`、`RECOVERY_KEY`、cPanel 账号或服务器路径写进 README / 部署文档。
+Never put real `CRON_SECRET`, `RECOVERY_KEY`, cPanel accounts, or server paths in README or deployment docs.
 
-## 不要提交到 GitHub
+## Do not commit to GitHub
 
-- 密码、密钥、Token：数据库、Telegram Bot Token、API Key、SSH 私钥、`.pem` / `.key`
-- 真实配置：`.env`、含真实值的 `config/config.php`、cPanel 账号
-- 带真实用户、日志、告警的 `.sql` dump（表结构可以放）
-- 运行时文件：`*.pid`、`config/installed.lock`、日志、缓存、上传文件
-- 压缩包：往往带着完整配置
-- 他人版权内容、身份证 / 学号 / 手机号 / 客户名单
+- Passwords, keys, tokens: database, Telegram Bot Token, API keys, SSH private keys, `.pem` / `.key`
+- Real config: `.env`, `config/config.php` with real values, cPanel accounts
+- SQL dumps with real users, logs, or alerts (schema-only files are fine)
+- Runtime files: `*.pid`, `config/installed.lock`, logs, cache, uploaded files
+- Zip archives (often contain full production config)
+- Others’ copyrighted content, ID numbers, student IDs, phone numbers, customer lists
 
-## 仓库里可以放
+## Safe to commit
 
-- 源代码、CSS/JS
-- `config/config.example.php`（占位符）
-- `sql/database.sql`（空表）
-- 本说明（不含真实密钥）
+- Source code, CSS/JS
+- `config/config.example.php` (placeholders)
+- `sql/database.sql` (empty schema)
+- `LICENSE`, license badge, and this README (no real secrets)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

@@ -1,15 +1,15 @@
-# cPanel 部署说明（示例，不含真实密钥）
+# cPanel deployment guide (example — no real secrets)
 
-复制本文件为 `CPANEL.md` 后，在**本地**填写你自己的值。`CPANEL.md` 已在 `.gitignore` 中，不要提交到 GitHub。
+Copy this file to `CPANEL.md` and fill in your own values locally. `CPANEL.md` is gitignored and must not be pushed to GitHub.
 
-## 1. 上传代码
+## 1. Upload code
 
-- 只上传源代码与 `config/config.example.php`
-- **不要**上传：`config/config.php`、带真实数据的 `.sql`、zip 包、`uploads/` 签收图
+- Upload source code and `config/config.example.php` only
+- **Do not upload:** `config/config.php`, SQL dumps with real data, zip archives, or proof images in `uploads/`
 
-## 2. 数据库
+## 2. Database
 
-在 cPanel → MySQL 中创建数据库与用户，然后在服务器上新建 `config/config.php`：
+Create a database and user in cPanel → MySQL, then create `config/config.php` on the server:
 
 ```php
 const DB_HOST = 'localhost';
@@ -21,22 +21,22 @@ const DEFAULT_ADMIN_USERNAME = 'admin';
 const DEFAULT_ADMIN_PASSWORD = 'your_strong_password';
 ```
 
-安装后**立刻**登录并修改管理员密码。
+Sign in after install and **change the admin password immediately**.
 
-## 3. 定时任务（若项目包含 cron）
+## 3. Cron jobs (if the project includes cron)
 
-Cron URL 使用占位符，不要写真实 key：
+Use a placeholder URL — never write the real key:
 
 ```text
 https://your-domain.com/Delivery-System/cron.php?key=YOUR_CRON_SECRET
 ```
 
-在服务器 `config/config.php` 中设置 `CRON_SECRET`（若应用支持）。轮换密钥后同步更新 cPanel Cron 与配置文件。
+Set `CRON_SECRET` in server `config/config.php` (if supported). After rotating keys, update both cPanel Cron and the config file.
 
-## 4. 上线后必做
+## 4. Post-deploy checklist
 
-即使尚未 push 到 GitHub，只要密钥曾出现在本地文件中，就视为可能泄露，请在 cPanel 中**立即轮换**：
+Even if you have not pushed to GitHub yet, treat any secret that appeared in local files as potentially exposed. **Rotate immediately** in cPanel:
 
-- 数据库密码
-- 后台管理员密码
-- `CRON_SECRET`、`RECOVERY_KEY`（若使用）
+- Database password
+- Admin password
+- `CRON_SECRET`, `RECOVERY_KEY` (if used)
