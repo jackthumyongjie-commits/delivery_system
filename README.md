@@ -15,13 +15,20 @@ A PHP delivery management platform for admins and riders. Admins manage parcels 
 
 ## Screenshots
 
-| Dashboard | Parcels | Riders |
-|:---:|:---:|:---:|
-| Dispatch overview & live map | Create and assign parcels | Rider directory |
+### Dashboard
+![Dispatch Overview](docs/screenshots/dashboard.png)
 
-| Reports | Activity logs |
-|:---:|:---:|
-| Delivery summary | Audit trail with search |
+### Parcels
+![Parcel Management](docs/screenshots/parcels.png)
+
+### Riders
+![Rider Directory](docs/screenshots/riders.png)
+
+### Reports
+![Reports](docs/screenshots/reports.png)
+
+### Activity Logs
+![Activity Logs](docs/screenshots/activity-logs.png)
 
 ## Before going live
 
